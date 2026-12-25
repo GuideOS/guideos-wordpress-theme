@@ -82,3 +82,17 @@ function guideos_excerpt_more( $more ) {
   return '...';
 }
 add_filter( 'excerpt_more', 'guideos_excerpt_more' );
+
+/* Benutzerliste der REST-API nur für angemeldete Benutzer verfügbar machen */
+function guideos_restrict_rest_user_endpoints( $endpoints ) {
+  if ( is_user_logged_in() ) {
+    return $endpoints;
+  }
+  foreach ( array_keys( $endpoints ) as $route ) {
+    if ( strpos( $route, '/wp/v2/users' ) === 0 ) {
+      unset( $endpoints[ $route ] );
+    }
+  }
+  return $endpoints;
+}
+add_filter( 'rest_endpoints', 'guideos_restrict_rest_user_endpoints' );
