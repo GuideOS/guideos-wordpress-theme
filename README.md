@@ -11,6 +11,39 @@
 
 WordPress Theme für die GuideOS Webseite.
 
+## Aufbau
+
+* `wp-content/themes/guide-os-theme`: Child-Theme von Twenty Twenty-Five mit eigenem News-Block (benötigt ACF Pro)
+* `wp-content/plugins/guideos-language-modal`: Hinweis für Besucher ohne deutsche Browsersprache
+
+WordPress selbst und alle übrigen Plugins sind nicht Teil des Repos.
+
+## Build
+
+Die `.min.css`- und `.min.js`-Dateien sind nicht versioniert und müssen nach jeder Änderung neu gebaut werden:
+
+```bash
+cd wp-content/themes/guide-os-theme
+npm install
+npx gulp css
+npx gulp js
+```
+
+`npx gulp` baut alles und beobachtet danach die Dateien auf Änderungen.
+
+## Deployment
+
+Es gibt kein automatisches Deployment. Ablauf für das Theme:
+
+1. Änderung per Pull Request nach `main` mergen und CSS aus `main` bauen.
+2. Die betroffenen Dateien auf dem Server sichern.
+3. Geänderte Dateien samt `.min.css` und `.min.js` hochladen, ohne `node_modules`.
+4. WP-Rocket-Cache leeren und die Website prüfen.
+
+Beim Ändern von `newsoverview.css` die `version` in `block.json` erhöhen, damit Browser die neue Datei laden.
+
+**Achtung:** Anpassungen im Site-Editor liegen in der Datenbank und haben Vorrang vor den Dateien im Theme. Auf Prod betrifft das den Footer, die Templates `home` und `single` sowie die globalen Styles.
+
 ## Changelog
 
 ### 1.0.1
