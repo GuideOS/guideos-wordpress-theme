@@ -15,7 +15,7 @@ $args = [
 $posts = get_posts( $args );
 
 // Include functions
-require_once "functions.php";
+require_once __DIR__ . '/functions.php';
 
 // Support custom "anchor" values.
 $anchor = '';
@@ -32,11 +32,11 @@ if ( ! empty( $block['align'] ) ) {
 }
 ?>
 
-<div <?php echo esc_attr( $anchor ); ?>class="<?php echo esc_attr( $class_name ); ?>">
+<div <?php echo $anchor; // bereits escaped ?>class="<?php echo esc_attr( $class_name ); ?>">
     <?php
     if(!empty($posts)) {
-        foreach($posts as $news) {
-            render_news_overview_item($news);
+        foreach($posts as $index => $news) {
+            render_news_overview_item($news, $index === 0);
         }
     }
     ?>

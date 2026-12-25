@@ -1,5 +1,6 @@
 {
   "name": "acf/newsoverview",
+  "version": "1.0.1",
   "title": "News Übersicht",
   "description": "Zeigt eine coole Newsübersicht an :)",
   "style": [ "file:./newsoverview.min.css" ],

@@ -1,5 +1,11 @@
-:where(.wp-site-blocks *:focus) {
+/* Fokusrahmen nur bei Tastaturbedienung anzeigen, nicht bei Mausklicks */
+:where(.wp-site-blocks *:focus:not(:focus-visible)) {
 	outline: none !important;
+}
+
+:where(.wp-site-blocks, .golm-modal-overlay) *:focus-visible {
+	outline: 3px solid currentColor;
+	outline-offset: 3px;
 }
 
 .gfield_consent_label {
